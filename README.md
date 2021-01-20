@@ -9,14 +9,14 @@ Collection of notes
 ```for f in ./*.jpg; do convert "$f" \( -clone 0 -fill black -colorize 100 -fill white -draw "polygon 3276,2421 4945,2407 4956,4708 3287,4722" \) -alpha off -compose copy_opacity -composite -trim +repage 41050648/"$f"_left.jpg; done```
 #### do something inside each folder of this folder
 ```
-for d in */; do
-  cd $d;
-  for dir in */; do
-    for frontpage in "$dir"*.jpg; do
-      echo convert "$frontpage" -resize 500x500 "$frontpage"_500px.jpg
-      break 1
-    done
-  done
-  cd ..;
+for d in */; do  
+  cd $d;  
+  for dir in */; do  
+    for frontpage in "$dir"*.jpg; do  
+      echo convert "$frontpage" -resize 500x500 "$frontpage"_500px.jpg  
+      break 1  
+    done  
+  done  
+  cd ..;  
 done
 ```
